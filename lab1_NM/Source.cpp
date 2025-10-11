@@ -209,12 +209,12 @@ int main() {
         cout << "pair" << i + 1 << ":" << roots1[i].first << " " << roots1[i].second << endl;
     }*/
 
-    vector<vector<double>> res1 = relax(roots1, f1, g1, eps);
     cout << "== Метод релаксації == " << endl;
+    vector<vector<double>> res1 = relax(roots1, f1, g1, eps);
     for (int i = 0; i < res1.size(); i++) {
-        cout << "Корінь " << i + 1 << ":" << endl;
+        cout << "Наближення до кореня " << i + 1 << ":" << endl;
         for (size_t j = 0; j < res1[i].size(); j++) {
-            cout << "  x[" << j << "] = " << res1[i][j] << endl;
+            cout << "  x[" << j << "] = " << res1[i][j] << "  f(" << res1[i][j] << ") = " << f1(res1[i][j]) << endl;
         }
     }
 
@@ -224,11 +224,12 @@ int main() {
     }*/
 
     vector<vector<double>> res2 = newtons_mod(roots2, f2, g2, h2, eps);
+    cout << endl;
     cout << "== Модифікований метод Ньютона == " << endl;
     for (int i = 0; i < res2.size(); i++) {
-        cout << "Корінь " << i + 1 << ":" << endl;
+        cout << "Наближення до кореня " << i + 1 << ":" << endl;
         for (size_t j = 0; j < res2[i].size(); j++) {
-            cout << "  x[" << j << "] = " << res2[i][j] << endl;
+            cout << "  x[" << j << "] = " << res2[i][j] << "  f(" << res2[i][j] << ") = " << f2(res2[i][j]) << endl;
         }
     }
 

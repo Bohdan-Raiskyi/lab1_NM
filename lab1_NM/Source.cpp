@@ -71,6 +71,8 @@ vector<vector<double>>relax(vector<pair<double, double>> vec, double (*f)(double
         double g_b = abs(g(vec[i].second));
         if (g_b == 0) g_b = vec[i].second - 1e-10;
 
+        // Оскільки за графіками було встановлено,  що критичних точок на цих проміжках немає,
+        // то m та M  визначаються як мінімум/максимум похідних з крайніх точок проміжку
         double m = min(g_a, g_b);
         double M = max(g_a, g_b);
         double r = 2 / (M + m);
@@ -131,6 +133,8 @@ vector<vector<double>>newtons_mod(vector<pair<double, double>> vec, double (*f)(
         double h_a = abs(h(vec[i].first));
         double h_b = abs(h(vec[i].second));
 
+        // Оскільки за графіками було встановлено,  що критичних точок на цих проміжках немає,
+        // то m та M  визначаються як мінімум/максимум похідних з крайніх точок проміжку
         double m1 = min(g_a, g_b);
         double M2 = max(h_a, h_b);
 
@@ -164,11 +168,11 @@ int main() {
 
     const int max_iter = 1000;
     int iter = 0;
-    double a, b, eps = 1e-3;
+    double a = -100, b = 100, eps = 1e-3; // інтервал заданий
     int e;
 
     do {
-        cout << "Введіть проміжок (a,b): ";
+        /*cout << "Введіть проміжок (a,b): ";
         while (!(cin >> a >> b)) {
             cout << "Некоректний ввід! Введіть два числа: ";
             cin.clear();
@@ -178,7 +182,7 @@ int main() {
         if (a >= b) {
             cout << "Помилка: a має бути менше за b!\n";
             continue;
-        }
+        }*/
 
         cout << "Змінити eps? (1 - так, 2 - ні): ";
         while (!(cin >> e) || (e != 1 && e != 2)) {
